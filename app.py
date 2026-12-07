@@ -66,39 +66,41 @@ HERO_SVG = (
 
 CSS = """
 <style>
-.stApp {background: linear-gradient(180deg, #FBF6E9 0%, #F6EFD6 100%);}
+.stApp {background: linear-gradient(180deg, #FBF6E9 0%, #F6EFD6 100%); color-scheme: light; color: #2F3B2A;}
 h1, h2, h3, h4 {font-family: Georgia, 'Times New Roman', serif !important; color: #2F5D3A;}
-section[data-testid="stSidebar"] {background: linear-gradient(180deg, #2F5D3A 0%, #3F7A47 62%, #5B8C3E 100%);}
-section[data-testid="stSidebar"] * {color: #F8F1D8;}
+.stApp p, .stApp li, .stApp label {color: #2F3B2A;}
+.stApp code {color: #2F5D3A; background: #EFE8C8;}
+section[data-testid="stSidebar"] {background: linear-gradient(180deg, #2F5D3A 0%, #3F7A47 62%, #4E7A3C 100%);}
+section[data-testid="stSidebar"] * {color: #FFF9E3;}
 section[data-testid="stSidebar"] a {color: #FFE08A !important;}
 .sidebar-brand {font-family: Georgia, serif; font-size: 1.35rem; font-weight: 700; margin-bottom: .1rem;}
 .sidebar-sub {font-size: .82rem; opacity: .85; margin-bottom: 1rem;}
 .hero {background-image: url("data:image/svg+xml;utf8,__SVG__"); background-size: cover; background-position: center bottom;
-  border-radius: 20px; padding: 34px 38px 96px 38px; margin-bottom: 22px; border: 1px solid #E6D9A8;
-  box-shadow: 0 6px 18px rgba(107,79,42,.15);}
+  border-radius: 20px; padding: clamp(20px, 4vw, 34px) clamp(18px, 4vw, 38px) clamp(70px, 12vw, 96px);
+  margin-bottom: 22px; border: 1px solid #E6D9A8; box-shadow: 0 6px 18px rgba(107,79,42,.15);}
 .hero .kicker {display: inline-block; background: #2F5D3A; color: #FFF3C4; border-radius: 999px; padding: 4px 14px;
   font-size: .78rem; letter-spacing: .08em; font-weight: 700;}
-.hero h1 {margin: .55rem 0 .2rem 0; font-size: 2.35rem; line-height: 1.15;}
+.hero h1 {margin: .55rem 0 .2rem 0; font-size: clamp(1.6rem, 3.4vw, 2.35rem); line-height: 1.15;}
 .hero p {color: #4B5A3C; max-width: 760px; font-size: 1.02rem; margin: 0;}
 .tahap-head {border-left: 8px solid #E3B23C; background: #FFFDF5; border-radius: 12px; padding: 14px 20px; margin-bottom: 18px;
   box-shadow: 0 2px 8px rgba(107,79,42,.08);}
 .tahap-head .badge {background: #E3B23C; color: #3B2A0B; border-radius: 999px; padding: 3px 12px; font-size: .75rem; font-weight: 800; letter-spacing: .06em;}
 .tahap-head h2 {margin: .35rem 0 .1rem 0; font-size: 1.6rem;}
-.tahap-head p {margin: 0; color: #55604A;}
+.tahap-head p {margin: 0; color: #4B5A3C;}
 .card-grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 10px 0 18px 0;}
 .card {background: #FFFDF5; border: 1px solid #E6D9A8; border-top: 5px solid #5B8C3E; border-radius: 14px; padding: 14px 16px;
-  box-shadow: 0 2px 8px rgba(107,79,42,.08);}
+  box-shadow: 0 2px 8px rgba(107,79,42,.08); transition: transform .18s ease, box-shadow .18s ease;}
 .card .ikon {font-size: 1.5rem;}
 .card h4 {margin: .2rem 0 .25rem 0; font-size: 1.05rem;}
-.card p {margin: 0; font-size: .9rem; color: #55604A;}
-.card .no {float: right; color: #E3B23C; font-weight: 800; font-family: Georgia, serif; font-size: 1.4rem;}
+.card p {margin: 0; font-size: .9rem; color: #4B5A3C;}
+.card .no {float: right; color: #A16207; font-weight: 800; font-family: Georgia, serif; font-size: 1.4rem;}
 .callout {border-radius: 12px; padding: 12px 16px; margin: 10px 0 14px 0; border-left: 6px solid #E3B23C; background: #FFF6D6; color: #3F3A22;}
 .callout.good {border-left-color: #5B8C3E; background: #EAF3D8;}
 .callout.warn {border-left-color: #C9772B; background: #FCE9D2;}
 div[data-testid="stMetric"] {background: #FFFDF5; border: 1px solid #E6D9A8; border-left: 6px solid #E3B23C; padding: 10px 14px;
   border-radius: 12px; box-shadow: 0 2px 6px rgba(107,79,42,.08);}
 .stButton > button, div[data-testid="stFormSubmitButton"] > button, .stDownloadButton > button {
-  background: #5B8C3E; color: #FFFFFF; border: none; border-radius: 999px; padding: .45rem 1.4rem; font-weight: 700;}
+  background: #4A7A32; color: #FFFFFF; border: none; border-radius: 999px; padding: .45rem 1.4rem; font-weight: 700;}
 .stButton > button:hover, div[data-testid="stFormSubmitButton"] > button:hover, .stDownloadButton > button:hover {background: #2F5D3A; color: #FFFFFF;}
 .hasil {border-radius: 16px; padding: 18px 22px; margin: 8px 0 10px 0; font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700;}
 .hasil small {display: block; font-family: sans-serif; font-size: .9rem; font-weight: 400; margin-top: 4px;}
@@ -107,8 +109,23 @@ div[data-testid="stMetric"] {background: #FFFDF5; border: 1px solid #E6D9A8; bor
 .meter {position: relative; height: 22px; border-radius: 999px; background: #EFE6C8; border: 1px solid #D9CB96; overflow: visible; margin: 14px 0 6px 0;}
 .meter-fill {height: 100%; border-radius: 999px; background: linear-gradient(90deg, #A8C66C, #5B8C3E);}
 .meter-th {position: absolute; top: -6px; width: 3px; height: 34px; background: #8A6A3B;}
-.meter-lbl {display: flex; justify-content: space-between; font-size: .8rem; color: #6B5A38;}
+.meter-lbl {display: flex; justify-content: space-between; font-size: .8rem; color: #4B5A3C;}
 .footer-note {text-align: center; color: #7A6A44; font-size: .82rem; margin-top: 26px;}
+div[data-testid="stMetricLabel"], div[data-testid="stMetricLabel"] * {color: #4B5A3C;}
+div[data-testid="stMetricValue"] {color: #2F5D3A;}
+.block-container {max-width: 1180px; padding-top: 2.2rem;}
+.card:hover {transform: translateY(-2px); box-shadow: 0 6px 16px rgba(107,79,42,.16);}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card:hover {transition: none; transform: none;}
+}
+.stApp :focus-visible {outline: 2px solid #2F5D3A; outline-offset: 2px;}
+.stTabs [data-baseweb="tab-highlight"] {background-color: #5B8C3E;}
+.stTabs [aria-selected="true"] {color: #2F5D3A;}
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+  border-radius: 10px; padding: 5px 10px; transition: background .15s ease;}
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {background: rgba(255,255,255,.10);}
+section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+  background: rgba(255,255,255,.16); box-shadow: inset 3px 0 0 #FFE08A;}
 </style>
 """.replace("__SVG__", HERO_SVG)
 
